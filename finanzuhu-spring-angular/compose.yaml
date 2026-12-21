@@ -18,7 +18,12 @@ services:
       retries: 5
       start_period: 5m
     volumes:
-      - .:/app:ro
+      # Keep /app writable for the separate target volume.
+      - ./.mvn:/app/.mvn:ro
+      - ./mvnw:/app/mvnw:ro
+      - ./pom.xml:/app/pom.xml:ro
+      - ./scripts:/app/scripts:ro
+      - ./src:/app/src:ro
       - maven-cache:/maven
       - backend-target:/app/target
   frontend:
