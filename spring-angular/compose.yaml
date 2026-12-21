@@ -1,0 +1,43 @@
+services:
+  app:
+    profiles: [app]
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+  backend:
+    profiles: [dev]
+    image: eclipse-temurin:21-jdk
+    working_dir: /app
+    environment:
+      MAVEN_USER_HOME: /maven
+      MAVEN_OPTS: -Dmaven.repo.local=/maven/repository
+    command: ["sh", "/app/scripts/watch-backend.sh"]
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "echo > /dev/tcp/127.0.0.1/8080"]
+      interval: 3s
+      timeout: 2s
+      retries: 5
+      start_period: 5m
+    volumes:
+      - .:/app:ro
+      - maven-cache:/maven
+      - backend-target:/app/target
+  frontend:
+    profiles: [dev]
+    image: node:24.24.0-bookworm-slim
+    working_dir: /app
+    command: ["sh", "-ec", "npm ci && npm start -- --host 0.0.0.0 --poll 1000 --proxy-config proxy.docker.json"]
+    volumes:
+      - ./frontend:/app
+      - angular-deps:/app/node_modules
+      - angular-cache:/app/.angular
+      - npm-cache:/root/.npm
+    ports: ["127.0.0.1:4200:4200"]
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  maven-cache:
+  backend-target:
+  angular-deps:
+  angular-cache:
+  npm-cache:
