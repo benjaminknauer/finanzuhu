@@ -7,7 +7,7 @@ Kleine Banking-Demo: **Overview** mit Cashflow und **Transactions** mit Buchungs
 Voraussetzung: Docker Desktop oder Docker Engine mit Compose v2 und freier Port 4200. Die Befehle laufen auf dem eigenen Rechner, nicht in der Workshop-Sandbox.
 
 ```sh
-docker compose --profile dev up
+sh ./scripts/dev-up.sh
 ```
 
 Danach [http://localhost:4200](http://localhost:4200) öffnen. Beim ersten Start lädt Compose Images und Abhängigkeiten; Angular startet, sobald das Backend erreichbar ist.
@@ -20,11 +20,9 @@ Danach [http://localhost:4200](http://localhost:4200) öffnen. Beim ersten Start
 
 ## Docker im Firmennetz
 
-```sh
-docker compose -f compose.yaml -f compose.corporate.yaml --profile dev up
-```
+`dev-up.sh` bindet `~/.m2/settings.xml` und `~/.npmrc` einzeln und schreibgeschützt ein, wenn sie vorhanden sind. Fehlende Dateien werden übersprungen. Für andere Pfade setze `MAVEN_SETTINGS_FILE` bzw. `NPMRC_FILE` auf absolute Pfade. Variablen, auf die deine Konfiguration verweist, müssen im jeweiligen Container verfügbar sein. Schlägt bereits der Image-Pull fehl, konfiguriere den Proxy in Docker Desktop.
 
-Der Dev-Container enthält Maven bereits und bindet `~/.m2/settings.xml` schreibgeschützt ein. Für einen anderen Pfad setze `MAVEN_SETTINGS_FILE`. Die Datei und ihre Zugangsdaten bleiben außerhalb des Repos. Wenn schon der Image-Pull scheitert, braucht Docker Desktop separat die Firmen-Proxy-Einstellungen.
+Ohne Firmenkonfiguration geht auch `docker compose --profile dev up` direkt.
 
 ## Fertigen Stand in Docker ansehen
 

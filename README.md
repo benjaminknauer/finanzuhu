@@ -11,7 +11,7 @@ npm ci && npm run dev
 
 ```sh
 cd finanzuhu-spring-angular
-docker compose --profile dev up
+sh ./scripts/dev-up.sh
 ```
 
 **Workshop:** Von `main` abzweigen: `git switch -c uebung/dein-name-filter`.

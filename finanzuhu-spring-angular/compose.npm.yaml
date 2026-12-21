@@ -1,0 +1,11 @@
+services:
+  frontend:
+    environment:
+      NPM_CONFIG_USERCONFIG: /run/npmrc
+    volumes:
+      - type: bind
+        source: ${NPMRC_FILE:-${HOME}/.npmrc}
+        target: /run/npmrc
+        read_only: true
+        bind:
+          create_host_path: false
