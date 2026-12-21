@@ -9,7 +9,8 @@ services:
     working_dir: /app
     environment:
       MAVEN_OPTS: -Dmaven.repo.local=/maven/repository
-    command: ["sh", "/app/scripts/watch-backend.sh"]
+    entrypoint: ["/bin/sh"]
+    command: ["/app/scripts/watch-backend.sh"]
     healthcheck:
       test: ["CMD", "bash", "-ec", "echo > /dev/tcp/127.0.0.1/8080"]
       interval: 3s
