@@ -1,10 +1,19 @@
 # Finanz Uhu
 
+**Next.js** · [localhost:3000](http://localhost:3000)
+
 ```sh
-npm ci
-npm run dev
+cd finanzuhu-nextjs
+npm ci && npm run dev
 ```
 
-[App öffnen](http://localhost:3000) · Tests: `npm test` · [Workshop-Branch](https://github.com/benjaminknauer/finanzuhu/tree/workshop/spring-angular)
+**Spring Boot + Angular** · [localhost:4200](http://localhost:4200)
 
-![Finanz Uhu: Cashflow-Übersicht](assets/app-demo.png)
+```sh
+cd finanzuhu-spring-angular
+docker compose --profile dev up
+```
+
+**Workshop:** Von `main` abzweigen: `git switch -c uebung/dein-name-filter`.
+
+![Finanz Uhu: Cashflow-Übersicht](finanzuhu-nextjs/assets/app-demo.png)
