@@ -18,7 +18,7 @@ while :; do
   current=$(fingerprint)
   if [ "$current" != "$last" ]; then
     last=$current
-    if sh ./mvnw -B -DskipTests package; then
+    if mvn -B -DskipTests package; then
       stop
       java -jar target/finanzuhu-1.0.0.jar &
       server=$!

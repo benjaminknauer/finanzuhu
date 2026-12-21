@@ -5,10 +5,9 @@ services:
     ports: ["127.0.0.1:8080:8080"]
   backend:
     profiles: [dev]
-    image: eclipse-temurin:21-jdk
+    image: maven:3.10.3-eclipse-temurin-21
     working_dir: /app
     environment:
-      MAVEN_USER_HOME: /maven
       MAVEN_OPTS: -Dmaven.repo.local=/maven/repository
     command: ["sh", "/app/scripts/watch-backend.sh"]
     healthcheck:
@@ -19,8 +18,6 @@ services:
       start_period: 5m
     volumes:
       # Keep /app writable for the separate target volume.
-      - ./.mvn:/app/.mvn:ro
-      - ./mvnw:/app/mvnw:ro
       - ./pom.xml:/app/pom.xml:ro
       - ./scripts:/app/scripts:ro
       - ./src:/app/src:ro

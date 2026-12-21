@@ -15,8 +15,16 @@ Danach [http://localhost:4200](http://localhost:4200) öffnen. Beim ersten Start
 - `frontend/src/`: Angular aktualisiert den Browser beim Speichern (Polling auch für Docker-Desktop-Bind-Mounts).
 - `src/main/`: Der Watcher baut Spring Boot bei Änderungen neu und startet es nach erfolgreichem Build neu. Bei einem Compilerfehler bleibt die letzte lauffähige Version aktiv.
 - Nach Änderungen an `frontend/package-lock.json`: `docker compose restart frontend`.
-- Tests im laufenden Container: `docker compose exec backend sh ./mvnw test`. Nicht parallel zu einem Rebuild ausführen.
+- Tests im laufenden Container: `docker compose exec backend mvn test`. Nicht parallel zu einem Rebuild ausführen.
 - Stoppen: `docker compose --profile dev down`. Benannte Volumes bleiben als Cache erhalten.
+
+## Docker im Firmennetz
+
+```sh
+docker compose -f compose.yaml -f compose.corporate.yaml --profile dev up
+```
+
+Der Dev-Container enthält Maven bereits und bindet `~/.m2/settings.xml` schreibgeschützt ein. Für einen anderen Pfad setze `MAVEN_SETTINGS_FILE`. Die Datei und ihre Zugangsdaten bleiben außerhalb des Repos. Wenn schon der Image-Pull scheitert, braucht Docker Desktop separat die Firmen-Proxy-Einstellungen.
 
 ## Fertigen Stand in Docker ansehen
 

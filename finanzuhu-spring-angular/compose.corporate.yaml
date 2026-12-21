@@ -1,0 +1,11 @@
+services:
+  backend:
+    environment:
+      MAVEN_ARGS: "-s /run/maven-settings.xml"
+    volumes:
+      - type: bind
+        source: ${MAVEN_SETTINGS_FILE:-${HOME}/.m2/settings.xml}
+        target: /run/maven-settings.xml
+        read_only: true
+        bind:
+          create_host_path: false
